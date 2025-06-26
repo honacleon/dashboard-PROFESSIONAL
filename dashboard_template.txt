@@ -1,0 +1,325 @@
+import streamlit as st
+import time
+import hashlib
+from streamlit_option_menu import option_menu
+
+# ============================================================================
+# CONFIGURAÇÃO E UTILITÁRIOS
+# ============================================================================
+
+# Configura a página para modo wide e remove o menu padrão do Streamlit
+st.set_page_config(
+    page_title="Dashboard Template",
+    page_icon="📊",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+# Funções para hash de senha
+def make_hashes(password):
+    return hashlib.sha256(str.encode(password)).hexdigest()
+
+def check_hashes(password, hashed_text):
+    if make_hashes(password) == hashed_text:
+        return hashed_text
+    return False
+
+# CSS personalizado - aplicado diretamente na página
+def apply_custom_css():
+    st.markdown("""
+    <style>
+        /* Gradiente de fundo roxo para o corpo da página */
+        .stApp {
+            background: linear-gradient(180deg, #0f0c29, #302b63, #24243e);
+        }
+        
+        /* Estilo geral para o tema escuro */
+        [data-testid="stSidebar"] {
+            background-color: #1a1a2e;
+        }
+        
+        /* Texto com gradiente */
+        .gradient-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: bold;
+            font-size: 2.5rem;
+        }
+        
+        /* Container de login */
+        .login-container {
+            background-color: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        
+        /* Remove o rodapé do Streamlit */
+        footer {display: none;}
+        
+        /* Personalizar headers */
+        h1, h2, h3 {
+            font-weight: bold;
+        }
+        
+        /* Estilo para KPI cards */
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+    """, unsafe_allow_html=True)
+
+
+# ============================================================================
+# SISTEMA DE LOGIN
+# ============================================================================
+
+# Credenciais de exemplo (em produção, use banco de dados)
+users_db = {
+    "admin": make_hashes("password123"),
+    "demo": make_hashes("demo123")
+}
+
+# Gerenciamento de Estado de Sessão
+if 'authentication_status' not in st.session_state:
+    st.session_state['authentication_status'] = False
+if 'username' not in st.session_state:
+    st.session_state['username'] = None
+
+
+def login():
+    """Função para renderizar a tela de login"""
+    apply_custom_css()
+    
+    st.markdown('<h1 class="gradient-text" style="text-align: center;">Dashboard Template</h1>', unsafe_allow_html=True)
+    st.markdown('<p style="text-align: center; color: #a0a0a0;">Sistema Avançado de Business Intelligence</p>', unsafe_allow_html=True)
+    
+    col1, col2, col3 = st.columns([1, 2, 1])
+    
+    with col2:
+        with st.container():
+            st.markdown('<div class="login-container">', unsafe_allow_html=True)
+            
+            username = st.text_input("👤 Usuário", placeholder="Digite seu usuário")
+            password = st.text_input("🔒 Senha", type="password", placeholder="Digite sua senha")
+            
+            col_btn1, col_btn2 = st.columns(2)
+            with col_btn1:
+                if st.button("🚀 Entrar", use_container_width=True):
+                    if username in users_db and check_hashes(password, users_db[username]):
+                        st.session_state['authentication_status'] = True
+                        st.session_state['username'] = username
+                        st.success("✅ Login realizado com sucesso!")
+                        time.sleep(1)
+                        st.rerun()
+                    else:
+                        st.error("❌ Usuário ou senha incorretos")
+            
+            with col_btn2:
+                if st.button("📋 Demo", use_container_width=True):
+                    st.info("Usuário: demo | Senha: demo123")
+            
+            st.markdown('</div>', unsafe_allow_html=True)
+    
+    # Informações adicionais
+    st.markdown("---")
+    col1, col2, col3 = st.columns(3)
+    
+    with col1:
+        st.markdown("""
+        <div style="text-align: center;">
+            <h3 style="color: #667eea;">📊 Análises Avançadas</h3>
+            <p style="color: #a0a0a0;">Machine Learning e IA para insights preditivos</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col2:
+        st.markdown("""
+        <div style="text-align: center;">
+            <h3 style="color: #764ba2;">⚡ Real-time</h3>
+            <p style="color: #a0a0a0;">Dados atualizados em tempo real</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    with col3:
+        st.markdown("""
+        <div style="text-align: center;">
+            <h3 style="color: #667eea;">🔐 Segurança</h3>
+            <p style="color: #a0a0a0;">Proteção completa dos dados</p>
+        </div>
+        """, unsafe_allow_html=True)
+
+
+# ============================================================================
+# MENU PRINCIPAL E NAVEGAÇÃO
+# ============================================================================
+
+def main_dashboard():
+    """Função principal do dashboard - contém o menu e a lógica de navegação"""
+    apply_custom_css()
+    
+    # Sidebar com menu
+    with st.sidebar:
+        st.markdown(f'<h3 style="color: #667eea;">👋 Olá, {st.session_state["username"]}!</h3>', unsafe_allow_html=True)
+        st.markdown("---")
+        
+        # Menu com opções personalizadas usando streamlit_option_menu
+        selected = option_menu(
+            menu_title="Menu Principal",
+            options=[
+                "📊 Dashboard", 
+                "📈 Análises", 
+                "👥 Usuários", 
+                "📍 Localização", 
+                "💰 Financeiro"
+            ],
+            icons=["house", "bar-chart", "people", "geo-alt", "cash-coin"],
+            menu_icon="cast",
+            default_index=0,
+            styles={
+                "container": {"padding": "0!important", "background-color": "transparent"},
+                "icon": {"color": "#667eea", "font-size": "20px"},
+                "nav-link": {
+                    "font-size": "16px",
+                    "text-align": "left",
+                    "margin": "5px",
+                    "border-radius": "10px",
+                    "background-color": "rgba(255, 255, 255, 0.05)"
+                },
+                "nav-link-selected": {
+                    "background": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+                    "color": "white"
+                }
+            }
+        )
+        
+        st.markdown("---")
+        if st.button("🚪 Sair", use_container_width=True):
+            st.session_state['authentication_status'] = False
+            st.session_state['username'] = None
+            st.rerun()
+    
+    # Renderizar página selecionada com base na opção do menu
+    if selected == "📊 Dashboard":
+        render_dashboard_page()
+    elif selected == "📈 Análises":
+        render_analytics_page()
+    elif selected == "👥 Usuários":
+        render_users_page()
+    elif selected == "📍 Localização":
+        render_location_page()
+    elif selected == "💰 Financeiro":
+        render_finance_page()
+
+
+# ============================================================================
+# FUNÇÕES DE RENDERIZAÇÃO DE PÁGINAS
+# ============================================================================
+
+def render_dashboard_page():
+    """Renderiza a página principal do dashboard"""
+    st.markdown('<h1 class="gradient-text">📊 Dashboard Principal</h1>', unsafe_allow_html=True)
+    
+    # KPIs principais
+    col1, col2, col3, col4 = st.columns(4)
+    
+    with col1:
+        st.markdown("""
+        <div class="metric-card">
+            <h3>Vendas</h3>
+            <h2>R$ 1.2M</h2>
+            <p style="color: green;">+12% este mês</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col2:
+        st.markdown("""
+        <div class="metric-card">
+            <h3>Usuários</h3>
+            <h2>8,432</h2>
+            <p style="color: green;">+8% este mês</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col3:
+        st.markdown("""
+        <div class="metric-card">
+            <h3>Conversão</h3>
+            <h2>24.8%</h2>
+            <p style="color: red;">-2% este mês</p>
+        </div>
+        """, unsafe_allow_html=True)
+        
+    with col4:
+        st.markdown("""
+        <div class="metric-card">
+            <h3>Ticket Médio</h3>
+            <h2>R$ 142</h2>
+            <p style="color: green;">+5% este mês</p>
+        </div>
+        """, unsafe_allow_html=True)
+    
+    # Gráficos e conteúdo adicional
+    st.markdown("### Performance de Vendas")
+    
+    # Aqui você adicionaria seus gráficos e visualizações
+    st.info("📊 Adicione seus gráficos e visualizações aqui usando Plotly, Matplotlib ou outras bibliotecas.")
+
+
+def render_analytics_page():
+    """Renderiza a página de análises"""
+    st.markdown('<h1 class="gradient-text">📈 Análises</h1>', unsafe_allow_html=True)
+    
+    # Criação de abas para diferentes tipos de análise
+    tab1, tab2, tab3 = st.tabs(["📊 Performance", "💼 Segmentação", "🎯 Conversão"])
+    
+    with tab1:
+        st.header("Análise de Performance")
+        st.info("Adicione conteúdo da análise de performance aqui.")
+        
+    with tab2:
+        st.header("Segmentação de Clientes")
+        st.info("Adicione conteúdo de segmentação de clientes aqui.")
+        
+    with tab3:
+        st.header("Análise de Conversão")
+        st.info("Adicione conteúdo de análise de conversão aqui.")
+
+
+def render_users_page():
+    """Renderiza a página de usuários"""
+    st.markdown('<h1 class="gradient-text">👥 Análise de Usuários</h1>', unsafe_allow_html=True)
+    st.info("Configure esta página com suas análises de usuários.")
+
+
+def render_location_page():
+    """Renderiza a página de análise geográfica"""
+    st.markdown('<h1 class="gradient-text">📍 Análise de Localização</h1>', unsafe_allow_html=True)
+    st.info("Configure esta página com suas análises geográficas e mapas.")
+
+
+def render_finance_page():
+    """Renderiza a página financeira"""
+    st.markdown('<h1 class="gradient-text">💰 Análise Financeira</h1>', unsafe_allow_html=True)
+    st.info("Configure esta página com suas análises financeiras.")
+
+
+# ============================================================================
+# INICIALIZAÇÃO DA APLICAÇÃO
+# ============================================================================
+
+def main():
+    """Função principal que inicializa o aplicativo"""
+    # Verificar se o usuário está autenticado
+    if st.session_state['authentication_status']:
+        main_dashboard()
+    else:
+        login()
+
+
+if __name__ == "__main__":
+    main()

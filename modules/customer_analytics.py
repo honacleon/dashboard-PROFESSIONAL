@@ -1,8 +1,8 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import plotly.graph_objects as go
 import plotly.express as px
+import plotly.graph_objects as go
 from datetime import datetime, timedelta
 import sys
 import os
@@ -635,6 +635,83 @@ def render_cohort_analysis(df):
         - Ruim: <15% no 3º mês
         """)
 
+def train_churn_prediction_model(df):
+    """
+    Treina um modelo de previsão de churn usando dados de pedidos
+    
+    Retorna:
+        model: Modelo treinado
+        accuracy: Acurácia do modelo
+        feature_importance: DataFrame com importância das features
+        feature_names: Lista com nomes das features usadas
+    """
+    # Preparar dados para o modelo
+    # Calcula métricas por cliente
+    customer_metrics = df.groupby('customer_id').agg({
+        'order_id': 'count',
+        'price': ['mean', 'sum'],
+        'review_score': 'mean',
+        'order_purchase_timestamp': ['min', 'max']
+    }).reset_index()
+    
+    # Renomear colunas
+    customer_metrics.columns = ['customer_id', 'n_orders', 'avg_price', 'total_spent', 
+                               'avg_review', 'first_order', 'last_order']
+    
+    # Criar features adicionais
+    customer_metrics['days_since_last_order'] = (pd.Timestamp.now() - customer_metrics['last_order']).dt.days
+    customer_metrics['customer_lifetime_days'] = (customer_metrics['last_order'] - customer_metrics['first_order']).dt.days
+    
+    # Definir churn como cliente que não comprou nos últimos 120 dias
+    customer_metrics['is_churned'] = customer_metrics['days_since_last_order'] > 120
+    
+    # Selecionar features para o modelo
+    feature_names = ['n_orders', 'avg_price', 'total_spent', 'avg_review', 
+                     'days_since_last_order', 'customer_lifetime_days']
+    
+    # Dados para o modelo
+    X = customer_metrics[feature_names].fillna(0)
+    y = customer_metrics['is_churned']
+    
+    # Treinar um modelo simples
+    from sklearn.ensemble import RandomForestClassifier
+    from sklearn.model_selection import train_test_split
+    
+    # Verificar se temos dados suficientes
+    if len(X) < 10 or len(np.unique(y)) < 2:
+        # Criar um modelo dummy se não tivermos dados suficientes
+        model = DummyClassifier(strategy='prior')
+        model.fit(X, y)
+        accuracy = 0.5  # Acurácia esperada para um modelo aleatório
+        
+        # Feature importance dummy
+        feature_importance = pd.DataFrame({
+            'feature': feature_names,
+            'importance': [1/len(feature_names)] * len(feature_names)
+        })
+    else:
+        # Dividir dados
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+        
+        # Treinar modelo
+        model = RandomForestClassifier(n_estimators=50, max_depth=5, random_state=42)
+        model.fit(X_train, y_train)
+        
+        # Avaliar modelo
+        accuracy = model.score(X_test, y_test)
+        
+        # Feature importance
+        feature_importance = pd.DataFrame({
+            'feature': feature_names,
+            'importance': model.feature_importances_
+        }).sort_values('importance', ascending=False)
+    
+    return model, accuracy, feature_importance, feature_names
+
+# Importações necessárias para a função acima
+from sklearn.dummy import DummyClassifier
+import numpy as np
+
 def render_churn_analysis(df):
     """
     Renderiza análise de churn
@@ -729,7 +806,16 @@ def render_churn_analysis(df):
     
     # Preparar features para previsão
     X_predict = customer_features[feature_names].fillna(0)
-    churn_probabilities = model.predict_proba(X_predict)[:, 1]
+    
+    # Verificar se o modelo retorna duas colunas de probabilidades
+    # Alguns modelos como DummyClassifier podem retornar apenas uma coluna
+    try:
+        # Tentar acessar a segunda coluna (probabilidade de churn)
+        churn_probabilities = model.predict_proba(X_predict)[:, 1]
+    except IndexError:
+        # Se houver erro, usar as previsões diretas
+        churn_probabilities = model.predict(X_predict).astype(float)
+        
     customer_features['churn_probability'] = churn_probabilities
     
     # Segmentar por risco
@@ -786,15 +872,78 @@ def render_churn_analysis(df):
         - Pesquisa de satisfação
         """)
 
+def train_ltv_prediction_model(df):
+    """
+    Treina um modelo de previsão de LTV (Lifetime Value) dos clientes
+    
+    Retorna:
+        model: Modelo treinado
+        r2_score: Score R2 do modelo
+        feature_names: Lista com nomes das features usadas
+    """
+    # Preparar dados para o modelo
+    # Calcula métricas por cliente
+    customer_metrics = df.groupby('customer_id').agg({
+        'order_id': 'count',
+        'price': ['mean', 'sum', 'std'],
+        'review_score': 'mean',
+        'order_purchase_timestamp': ['min', 'max'],
+        'payment_installments': 'mean',
+        'freight_value': 'mean'
+    }).reset_index()
+    
+    # Achatar MultiIndex
+    column_names = ['customer_id', 'n_orders', 'avg_order', 'total_spent', 'order_std',
+                   'avg_review', 'first_order', 'last_order', 'avg_installments', 'avg_freight']
+    customer_metrics.columns = column_names
+    
+    # Criar features temporais
+    customer_metrics['days_as_customer'] = (customer_metrics['last_order'] - customer_metrics['first_order']).dt.days + 1
+    customer_metrics['purchase_frequency'] = customer_metrics['n_orders'] / customer_metrics['days_as_customer']
+    customer_metrics['avg_order_value'] = customer_metrics['total_spent'] / customer_metrics['n_orders']
+    
+    # Target: LTV atual (pode ser ajustado para projeção futura)
+    customer_metrics['current_ltv'] = customer_metrics['total_spent']
+    
+    # Selecionar features para o modelo
+    feature_names = ['n_orders', 'avg_order', 'order_std', 'avg_review', 'days_as_customer',
+                     'purchase_frequency', 'avg_order_value', 'avg_installments', 'avg_freight']
+    
+    # Dados para o modelo
+    X = customer_metrics[feature_names].fillna(0)
+    y = customer_metrics['current_ltv']
+    
+    # Verificar se temos dados suficientes
+    if len(X) < 10:
+        # Criar modelo dummy para poucos dados
+        from sklearn.dummy import DummyRegressor
+        model = DummyRegressor(strategy='mean')
+        model.fit(X, y)
+        r2_score = 0.0
+    else:
+        # Treinar modelo
+        from sklearn.ensemble import RandomForestRegressor
+        from sklearn.model_selection import train_test_split
+        
+        # Dividir dados
+        X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3, random_state=42)
+        
+        # Treinar modelo
+        model = RandomForestRegressor(n_estimators=50, max_depth=8, random_state=42)
+        model.fit(X_train, y_train)
+        
+        # Avaliar modelo
+        from sklearn.metrics import r2_score as r2_score_metric
+        y_pred = model.predict(X_test)
+        r2_score = r2_score_metric(y_test, y_pred)
+    
+    return model, r2_score, feature_names
+
 def render_ltv_analysis(df):
     """
     Renderiza análise de Lifetime Value
     """
     st.markdown("#### 💰 Análise de Customer Lifetime Value (CLV/LTV)")
-    
-    # Treinar modelo LTV
-    with st.spinner('Calculando Lifetime Value dos clientes...'):
-        ltv_model, r2_score, feature_names = train_ltv_prediction_model(df)
     
     # Calcular LTV para todos os clientes
     customer_ltv_data = df.groupby('customer_id').agg({
@@ -806,15 +955,34 @@ def render_ltv_analysis(df):
         'freight_value': 'mean'
     }).reset_index()
     
-    customer_ltv_data.columns = ['customer_id', 'n_orders', 'total_revenue', 'avg_order_value', 
-                                 'order_value_std', 'avg_review', 'first_order', 'last_order',
-                                 'avg_installments', 'avg_freight']
+    # Renomear colunas usando os mesmos nomes que na função train_ltv_prediction_model
+    column_names = ['customer_id', 'n_orders', 'avg_order', 'total_spent', 'order_std',
+                   'avg_review', 'first_order', 'last_order', 'avg_installments', 'avg_freight']
+    customer_ltv_data.columns = column_names
     
-    customer_ltv_data['lifetime_days'] = (customer_ltv_data['last_order'] - customer_ltv_data['first_order']).dt.days + 1
-    customer_ltv_data['revenue_per_day'] = customer_ltv_data['total_revenue'] / customer_ltv_data['lifetime_days']
+    # Criar features adicionais
+    customer_ltv_data['days_as_customer'] = (customer_ltv_data['last_order'] - customer_ltv_data['first_order']).dt.days + 1
+    customer_ltv_data['purchase_frequency'] = customer_ltv_data['n_orders'] / customer_ltv_data['days_as_customer']
+    customer_ltv_data['avg_order_value'] = customer_ltv_data['total_spent'] / customer_ltv_data['n_orders']
     
-    # Prever LTV
-    X_ltv = customer_ltv_data[feature_names].fillna(0)
+    # Garantir valores válidos
+    customer_ltv_data = customer_ltv_data.fillna(0).replace([np.inf, -np.inf], 0)
+    
+    # Treinar modelo LTV
+    with st.spinner('Calculando Lifetime Value dos clientes...'):
+        ltv_model, r2_score, feature_names = train_ltv_prediction_model(df)
+    
+    # Prever LTV - garantindo que as colunas existam
+    required_columns = ['n_orders', 'avg_order', 'order_std', 'avg_review', 'days_as_customer',
+                        'purchase_frequency', 'avg_order_value', 'avg_installments', 'avg_freight']
+    
+    # Verificar se todas as colunas necessárias existem
+    for col in required_columns:
+        if col not in customer_ltv_data.columns:
+            customer_ltv_data[col] = 0
+            
+    # Usar as colunas que sabemos que estão disponíveis
+    X_ltv = customer_ltv_data[required_columns].fillna(0)
     customer_ltv_data['predicted_ltv'] = ltv_model.predict(X_ltv)
     
     # Segmentar por LTV

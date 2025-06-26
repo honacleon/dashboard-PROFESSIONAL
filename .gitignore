@@ -19,6 +19,10 @@ data/processed/*.csv
 *.xlsx
 *.xls
 
+# Arquivos específicos do projeto
+linkedin_post_ml_previsoes.txt
+linkdin_post_ml_predict*
+
 # Models
 models/saved/*.pkl
 models/saved/*.joblib

@@ -1,0 +1,35 @@
+/* CSS para ocultar completamente todos os elementos de navegação indesejados do Streamlit */
+
+/* Ocultar a barra de navegação superior */
+#MainMenu, header, footer {display: none !important;}
+.stApp > header {display: none !important;}
+
+/* Ocultar a lista de navegação lateral padrão do Streamlit */
+[data-testid="stSidebarNavItems"] {display: none !important;}
+ul[data-testid="stSidebarNavItems"] {display: none !important;}
+
+/* Ocultar qualquer botão de colapsar ou expandir */
+button[kind="headerNoPadding"] {display: none !important;}
+button[data-testid="baseButton-headerNoPadding"] {display: none !important;}
+
+/* Ocultar links de navegação superior e breadcrumbs */
+span[data-baseweb="tag"] {display: none !important;}
+div[data-testid="stDecoration"] {display: none !important;}
+.stNavigationContainer {display: none !important;}
+
+/* Garantir que o menu personalizado continue visível */
+[data-testid="stSidebarUserContent"] {display: block !important;}
+
+/* Remover espaçamento extra no topo da barra lateral */
+section[data-testid="stSidebar"] > div {padding-top: 0 !important;}
+
+/* Estilo adicional para o menu personalizado */
+.nav-link {transition: all 0.3s ease !important;}
+.nav-link:hover {transform: translateX(5px) !important;}
+
+/* Remover qualquer elemento de navegação automática */
+.element-container div.row-widget.stRadio > div {visibility: hidden !important;}
+
+/* Ocultar botão de voltar */
+button[kind="minimalhorizontal"] {display: none !important;}
+button[data-testid="baseButton-header"] {display: none !important;}
