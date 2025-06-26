@@ -643,7 +643,7 @@ def render_pl_analysis(df, metrics):
             showlegend=False
         )
         
-        st.plotly_chart(fig_scenarios, use_container_width=True)
+        st.plotly_chart(fig_scenarios, use_container_width=True, key="scenarios_chart_unique_" + str(id(fig_scenarios)))
     
     with col2:
         st.markdown("##### 💰 Planejamento de Caixa")
@@ -681,7 +681,7 @@ def render_pl_analysis(df, metrics):
             title="Alocação de Caixa Projetada"
         )
         
-        st.plotly_chart(fig_cash_plan, use_container_width=True)
+        st.plotly_chart(fig_cash_plan, use_container_width=True, key="cash_plan_chart_unique_" + str(id(fig_cash_plan)))
     
     # Métricas de performance projetadas
     st.markdown("##### 🎯 Metas e Indicadores Projetados")
@@ -725,7 +725,7 @@ def render_pl_analysis(df, metrics):
         paper_bgcolor='rgba(0,0,0,0)'
     )
     
-    st.plotly_chart(fig_kpis, use_container_width=True)
+    st.plotly_chart(fig_kpis, use_container_width=True, key="financial_kpis_1")
 
 def render_payment_analysis(df):
     """
@@ -1341,7 +1341,7 @@ def render_financial_forecast(df, metrics):
             showlegend=False
         )
         
-        st.plotly_chart(fig_scenarios, use_container_width=True)
+        st.plotly_chart(fig_scenarios, use_container_width=True, key="scenarios_chart_unique_" + str(id(fig_scenarios)))
     
     with col2:
         st.markdown("##### 💰 Planejamento de Caixa")
@@ -1379,7 +1379,7 @@ def render_financial_forecast(df, metrics):
             title="Alocação de Caixa Projetada"
         )
         
-        st.plotly_chart(fig_cash_plan, use_container_width=True)
+        st.plotly_chart(fig_cash_plan, use_container_width=True, key="cash_plan_chart_unique_" + str(id(fig_cash_plan)))
     
     # Métricas de performance projetadas
     st.markdown("##### 🎯 Metas e Indicadores Projetados")
@@ -1423,7 +1423,7 @@ def render_financial_forecast(df, metrics):
         paper_bgcolor='rgba(0,0,0,0)'
     )
     
-    st.plotly_chart(fig_kpis, use_container_width=True)
+    st.plotly_chart(fig_kpis, use_container_width=True, key="financial_kpis_2")
 
 def render_risk_analysis(df, metrics):
     """
@@ -1772,6 +1772,58 @@ def render_executive_report(df, metrics):
     """, unsafe_allow_html=True)
 
 # Funções auxiliares
+def calculate_seasonal_pattern(data):
+    """Calcula padrão sazonal dos dados"""
+    data['month'] = pd.to_datetime(data['date']).dt.month
+    monthly_avg = data.groupby('month')['value'].mean()
+    overall_avg = data['value'].mean()
+    seasonal_factors = (monthly_avg / overall_avg).to_dict()
+    return seasonal_factors
+
+def identify_financial_risks(df, metrics):
+    """Identifica riscos financeiros principais"""
+    risks = {}
+    
+    # Concentração de receita
+    if 'customer_state' in df.columns:
+        top_states_revenue = df.groupby('customer_state')['price'].sum().nlargest(2).sum()
+        concentration = top_states_revenue / df['price'].sum()
+        risks['geographic_concentration'] = concentration
+    
+    # Margem em risco
+    if metrics['net_margin'] < 10:
+        risks['low_margin'] = True
+    
+    # Capital de giro
+    if metrics['working_capital'] / metrics['gross_revenue'] > 0.25:
+        risks['high_working_capital'] = True
+    
+    return risks
+
+def calculate_risk_score(risk_df):
+    """Calcula score de risco geral"""
+    # Score baseado em probabilidade x impacto
+    risk_scores = risk_df['probability'] * risk_df['impact'] / 100
+    
+    # Ponderação por categoria
+    category_weights = {
+        'Operacional': 1.2,
+        'Crédito': 1.5,
+        'Mercado': 1.0,
+        'Estratégico': 1.3,
+        'Compliance': 1.8
+    }
+    
+    weighted_scores = []
+    for idx, row in risk_df.iterrows():
+        weight = category_weights.get(row['category'], 1.0)
+        weighted_scores.append(risk_scores.iloc[idx] * weight)
+    
+    # Score final (0-100)
+    final_score = min(100, sum(weighted_scores) / len(weighted_scores) * 1.5)
+    
+    return round(final_score, 1)
+
 def calculate_seasonal_pattern(data):
     """Calcula padrão sazonal dos dados"""
     data['month'] = pd.to_datetime(data['date']).dt.month

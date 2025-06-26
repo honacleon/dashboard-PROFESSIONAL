@@ -35,8 +35,10 @@ def render_ml_page():
     Renderiza a página de Machine Learning e Previsões
     """
     st.markdown('<h1 class="gradient-text">🤖 Machine Learning & Previsões</h1>', unsafe_allow_html=True)
+    st.write("DEBUG: Título da página renderizado.")
     
     # Carregar dados
+    st.write("DEBUG: Iniciando carregamento de dados...")
     with st.spinner('Carregando modelos de Machine Learning...'):
         data = load_olist_data()
         df = data['df_main']
@@ -44,45 +46,68 @@ def render_ml_page():
         # Converter timestamps
         if 'order_purchase_timestamp' in df.columns:
             df['order_purchase_timestamp'] = pd.to_datetime(df['order_purchase_timestamp'])
+    st.write(f"DEBUG: Carregamento de dados concluído. DataFrame shape: {df.shape if 'df' in locals() and df is not None else 'df não carregado'}")
     
     # KPIs de ML
+    st.write("DEBUG: Renderizando KPIs de ML...")
     render_ml_kpis(df)
+    st.write("DEBUG: KPIs de ML renderizados.")
     
-    # Tabs para diferentes modelos
-    tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
-        "📈 Previsão de Vendas",
-        "🔄 Detecção de Churn",
-        "💰 Customer LTV",
-        "🛒 Recomendações",
-        "😊 Análise de Sentimento",
-        "🎯 Detecção de Anomalias",
-        "🧺 Market Basket",
-        "🎪 Painel Integrado"
-    ])
-    
-    with tab1:
-        render_sales_forecast(df)
-    
-    with tab2:
-        render_churn_detection(df)
-    
-    with tab3:
-        render_ltv_prediction(df)
-    
-    with tab4:
-        render_product_recommendations(df)
-    
-    with tab5:
-        render_sentiment_analysis(df)
-    
-    with tab6:
-        render_anomaly_detection(df)
-    
-    with tab7:
-        render_market_basket_analysis(df)
-    
-    with tab8:
-        render_integrated_dashboard(df)
+    st.write("DEBUG: Renderização das abas está temporariamente desabilitada para depuração.")
+
+    # # Tabs para diferentes modelos
+    # tab1, tab2, tab3, tab4, tab5, tab6, tab7, tab8 = st.tabs([
+    #     "📈 Previsão de Vendas",
+    #     "🔄 Detecção de Churn",
+    #     "💰 Customer LTV",
+    #     "🛒 Recomendações",
+    #     "😊 Análise de Sentimento",
+    #     "🎯 Detecção de Anomalias",
+    #     "🧺 Market Basket",
+    #     "🎪 Painel Integrado"
+    # ])
+    # 
+    # st.write("DEBUG: Abas criadas.")
+    # 
+    # with tab1:
+    #     st.write("DEBUG: Renderizando Aba 1: Previsão de Vendas")
+    #     render_sales_forecast(df)
+    #     st.write("DEBUG: Aba 1 renderizada.")
+    # 
+    # with tab2:
+    #     st.write("DEBUG: Renderizando Aba 2: Detecção de Churn")
+    #     render_churn_detection(df)
+    #     st.write("DEBUG: Aba 2 renderizada.")
+    # 
+    # with tab3:
+    #     st.write("DEBUG: Renderizando Aba 3: Customer LTV")
+    #     render_ltv_prediction(df)
+    #     st.write("DEBUG: Aba 3 renderizada.")
+    # 
+    # with tab4:
+    #     st.write("DEBUG: Renderizando Aba 4: Recomendações")
+    #     render_product_recommendations(df)
+    #     st.write("DEBUG: Aba 4 renderizada.")
+    # 
+    # with tab5:
+    #     st.write("DEBUG: Renderizando Aba 5: Análise de Sentimento")
+    #     render_sentiment_analysis(df)
+    #     st.write("DEBUG: Aba 5 renderizada.")
+    # 
+    # with tab6:
+    #     st.write("DEBUG: Renderizando Aba 6: Detecção de Anomalias")
+    #     render_anomaly_detection(df)
+    #     st.write("DEBUG: Aba 6 renderizada.")
+    # 
+    # with tab7:
+    #     st.write("DEBUG: Renderizando Aba 7: Market Basket")
+    #     render_market_basket_analysis(df)
+    #     st.write("DEBUG: Aba 7 renderizada.")
+    # 
+    # with tab8:
+    #     st.write("DEBUG: Renderizando Aba 8: Painel Integrado")
+    #     render_integrated_dashboard(df)
+    #     st.write("DEBUG: Aba 8 renderizada.")
 
 def render_ml_kpis(df):
     """

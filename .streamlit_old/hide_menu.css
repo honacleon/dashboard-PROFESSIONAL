@@ -1,0 +1,28 @@
+/* Ocultar menu principal do Streamlit e elementos de navegação */
+#MainMenu {display: none !important;}
+footer {display: none !important;}
+header {display: none !important;}
+.stApp > header {display: none !important;}
+
+/* Remover espaço no topo */
+.stApp {padding-top: 0 !important;}
+
+/* Ocultar links de navegação superior */
+span[data-baseweb="tag"] {display: none !important;}
+div[data-testid="stDecoration"] {display: none !important;}
+section[data-testid="stSidebar"] > div > div:first-child {display: none !important;}
+
+/* Ocultar navegação no topo (breadcrumbs) */
+div.css-18ni7ap.e8zbici2 {display: none !important;}
+div.css-1avcm0n.e8zbici2 {display: none !important;}
+
+/* Hack para remover completamente a navegação superior */
+.element-container div.row-widget.stRadio > div {visibility: hidden !important;}
+.stNavigationContainer {display: none !important;}
+
+/* Ocultar botão de voltar no canto superior esquerdo */
+button[kind="minimalhorizontal"] {display: none !important;}
+button[data-testid="baseButton-header"] {display: none !important;}
+
+/* Remover qualquer barra de navegação lateral original */
+[data-testid="stSidebar"] [data-testid="stVerticalBlock"] > div:not(.element-container) {display: none !important;}
