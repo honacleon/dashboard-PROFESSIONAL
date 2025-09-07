@@ -22,7 +22,7 @@ def render_finance_page():
     """
     Renderiza a página de Análise Financeira
     """
-    st.markdown('<h1 class="gradient-text">💰 Análise Financeira</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="page-title">💰 Análise Financeira</h1>', unsafe_allow_html=True)
     
     # Carregar dados
     with st.spinner('Carregando dados financeiros...'):
@@ -143,7 +143,7 @@ def render_financial_kpis(metrics):
     with col1:
         delta = np.random.uniform(10, 25)
         st.markdown(f"""
-        <div class="metric-card">
+        <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.5);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Receita Bruta</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">R$ {metrics['gross_revenue']/1e6:.2f}M</h2>
             <p style="margin: 0; color: #10b981; font-size: 14px;">↑ {delta:.1f}% YoY</p>
@@ -152,7 +152,7 @@ def render_financial_kpis(metrics):
     
     with col2:
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+        <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.6); background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Lucro Líquido</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">R$ {metrics['net_profit']/1e6:.2f}M</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Margem: {metrics['net_margin']:.1f}%</p>
@@ -161,7 +161,7 @@ def render_financial_kpis(metrics):
     
     with col3:
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card" style="border-color: rgba(79, 172, 254, 0.6); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Margem Bruta</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{metrics['gross_margin']:.1f}%</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Meta: 45%</p>
@@ -170,7 +170,7 @@ def render_financial_kpis(metrics):
     
     with col4:
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card" style="border-color: rgba(250, 112, 154, 0.6); background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Capital de Giro</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">R$ {metrics['working_capital']/1e6:.2f}M</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">{metrics['working_capital']/metrics['gross_revenue']*100:.1f}% da receita</p>

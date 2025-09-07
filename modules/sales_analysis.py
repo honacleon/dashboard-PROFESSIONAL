@@ -21,7 +21,7 @@ def render_sales_page():
     """
     Renderiza a página de Análise de Vendas
     """
-    st.markdown('<h1 class="gradient-text">📊 Análise de Vendas</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="page-title">📊 Análise de Vendas</h1>', unsafe_allow_html=True)
     
     # Carregar dados
     with st.spinner('Carregando dados de vendas...'):
@@ -74,7 +74,7 @@ def render_kpis_section(kpis, df):
         # Receita Total
         delta_revenue = np.random.uniform(10, 30)  # Simulação de crescimento
         st.markdown(f"""
-        <div class="metric-card">
+        <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.5);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Receita Total</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">R$ {kpis['total_revenue']/1e6:.2f}M</h2>
             <p style="margin: 0; color: #10b981; font-size: 14px;">↑ {delta_revenue:.1f}% vs período anterior</p>
@@ -85,7 +85,7 @@ def render_kpis_section(kpis, df):
         # Número de Pedidos
         delta_orders = np.random.uniform(5, 25)
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="metric-card" style="border-color: rgba(240, 147, 251, 0.6); background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Total de Pedidos</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{kpis['total_orders']:,}</h2>
             <p style="margin: 0; color: #10b981; font-size: 14px;">↑ {delta_orders:.1f}% crescimento</p>
@@ -98,7 +98,7 @@ def render_kpis_section(kpis, df):
         color = "#10b981" if delta_ticket > 0 else "#ef4444"
         arrow = "↑" if delta_ticket > 0 else "↓"
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card" style="border-color: rgba(79, 172, 254, 0.6); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Ticket Médio</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">R$ {kpis['avg_ticket']:.2f}</h2>
             <p style="margin: 0; color: {color}; font-size: 14px;">{arrow} {abs(delta_ticket):.1f}% variação</p>
@@ -112,7 +112,7 @@ def render_kpis_section(kpis, df):
         color = "#10b981" if delta_conversion > 0 else "#ef4444"
         arrow = "↑" if delta_conversion > 0 else "↓"
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card" style="border-color: rgba(250, 112, 154, 0.6); background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Taxa de Conversão</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{conversion_rate:.2f}%</h2>
             <p style="margin: 0; color: {color}; font-size: 14px;">{arrow} {abs(delta_conversion):.1f}% vs média</p>

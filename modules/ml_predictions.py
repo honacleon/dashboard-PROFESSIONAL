@@ -34,7 +34,7 @@ def render_ml_page():
     """
     Renderiza a página de Machine Learning e Previsões
     """
-    st.markdown('<h1 class="gradient-text">🤖 Machine Learning & Previsões</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="page-title">🤖 Machine Learning & Previsões</h1>', unsafe_allow_html=True)
     st.write("DEBUG: Título da página renderizado.")
     
     # Carregar dados
@@ -125,7 +125,7 @@ def render_ml_kpis(df):
     
     with col1:
         st.markdown(f"""
-        <div class="metric-card loading">
+        <div class="metric-card loading" style="border-color: rgba(255, 255, 255, 0.3);">
             <h4 style="margin: 0; opacity: 0.8;">Previsões Realizadas</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{total_predictions:,}</h2>
             <p style="margin: 0; opacity: 0.8;">Últimos 30 dias</p>
@@ -134,7 +134,7 @@ def render_ml_kpis(df):
     
     with col2:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="metric-card loading" style="border-color: rgba(240, 147, 251, 0.6); background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
             <h4 style="margin: 0; opacity: 0.8;">Acurácia Média</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{accuracy_avg}%</h2>
             <p style="margin: 0; opacity: 0.8;">Todos os modelos</p>
@@ -143,7 +143,7 @@ def render_ml_kpis(df):
     
     with col3:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card loading" style="border-color: rgba(79, 172, 254, 0.6); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
             <h4 style="margin: 0; opacity: 0.8;">Modelos Ativos</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{models_active}</h2>
             <p style="margin: 0; opacity: 0.8;">Em produção</p>
@@ -152,7 +152,7 @@ def render_ml_kpis(df):
     
     with col4:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card loading" style="border-color: rgba(250, 112, 154, 0.6); background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
             <h4 style="margin: 0; opacity: 0.8;">Taxa de Automação</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{automation_rate}%</h2>
             <p style="margin: 0; opacity: 0.8;">Decisões automatizadas</p>

@@ -53,7 +53,7 @@ def render_geo_page():
     """
     Renderiza a página de Análise Geográfica
     """
-    st.markdown('<h1 class="gradient-text">📍 Análise Geográfica</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="page-title">📍 Análise Geográfica</h1>', unsafe_allow_html=True)
     
     # Carregar dados
     with st.spinner('Carregando dados geográficos...'):
@@ -144,7 +144,7 @@ def render_geo_kpis(metrics):
     
     with col1:
         st.markdown(f"""
-        <div class="metric-card">
+        <div class="metric-card" style="border-color: rgba(255, 255, 255, 0.3);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Estados Atendidos</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{metrics.get('total_states', 0)}/27</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Cobertura nacional</p>
@@ -155,7 +155,7 @@ def render_geo_kpis(metrics):
         concentration = metrics.get('concentration_top5', 0)
         color = "#ef4444" if concentration > 70 else "#f59e0b" if concentration > 50 else "#10b981"
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, {color} 0%, {color}dd 100%);">
+        <div class="metric-card" style="border-color: {color}; background: linear-gradient(135deg, {color} 0%, {color}dd 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Concentração Top 5</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{concentration:.1f}%</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">da receita total</p>
@@ -164,7 +164,7 @@ def render_geo_kpis(metrics):
     
     with col3:
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card" style="border-color: rgba(79, 172, 254, 0.6); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Cidades Atendidas</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{metrics.get('total_cities', 0):,}</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Municípios brasileiros</p>
@@ -174,7 +174,7 @@ def render_geo_kpis(metrics):
     with col4:
         avg_delivery = metrics.get('avg_delivery_time', 0)
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card" style="border-color: rgba(250, 112, 154, 0.6); background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Tempo Médio Entrega</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{avg_delivery:.1f} dias</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Em todo Brasil</p>

@@ -26,7 +26,7 @@ from modules.finance_analysis import render_finance_page
 @st.cache_data
 def load_olist_data(data_path='data/'):
     """
-    Carrega todos os datasets do Olist ou gera dados simulados se necessário
+    Carrega todos os datasets de business intelligence ou gera dados simulados se necessário
     """
     try:
         # Verificar se os arquivos existem
@@ -233,8 +233,8 @@ def generate_sample_data():
 
 # Configuração da página
 st.set_page_config(
-    page_title="Olist Analytics Platform",
-    page_icon="📊",
+    page_title="Aurum Professional - Business Intelligence",
+    page_icon="⚡",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -246,84 +246,198 @@ try:
 except Exception as e:
     pass
 
-# CSS Customizado para design moderno
+# CSS Customizado para design Aurum Professional
 st.markdown("""
 <style>
-    /* Tema Dark Mode Moderno */
+    /* Tema Aurum Professional */
     .stApp {
-        background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 100%);
+        background: #18181b;
+        color: #ffffff;
     }
     
-    /* Cards com Gradiente */
+    /* Cards Premium Aurum */
     .metric-card {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #18181b 0%, #2a2a2f 100%);
+        border: 2px solid transparent;
         padding: 25px;
         border-radius: 20px;
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-        backdrop-filter: blur(4px);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
         color: white;
-        transition: transform 0.3s ease;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .metric-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: transparent;
     }
     
     .metric-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.5);
+        box-shadow: 0 15px 40px 0 rgba(0, 0, 0, 0.3);
     }
     
-    /* Estilo para Login */
+    /* Container de Login Premium */
     .login-container {
-        max-width: 400px;
+        max-width: 450px;
         margin: auto;
         padding: 40px;
-        background: rgba(255, 255, 255, 0.05);
+        background: linear-gradient(135deg, #18181b 0%, #2a2a2f 100%);
+        border: 2px solid #fbbf24;
         border-radius: 20px;
-        backdrop-filter: blur(10px);
-        box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-        border: 1px solid rgba(255, 255, 255, 0.18);
+        box-shadow: 0 15px 50px 0 rgba(251, 191, 36, 0.2);
     }
     
-    /* Botões Modernos */
+    /* Botões Aurum */
     .stButton > button {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        color: white;
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: #18181b;
         border: none;
         padding: 12px 30px;
         border-radius: 10px;
-        font-weight: 600;
+        font-weight: 700;
         transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(251, 191, 36, 0.3);
     }
     
     .stButton > button:hover {
         transform: translateY(-2px);
-        box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        box-shadow: 0 8px 25px rgba(251, 191, 36, 0.5);
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     }
     
-    /* Menu Lateral */
+    /* Sidebar Aurum */
     .css-1d391kg {
-        background: rgba(255, 255, 255, 0.05);
-        backdrop-filter: blur(10px);
+        background: linear-gradient(180deg, #18181b 0%, #1f1f23 100%);
+        border-right: 2px solid #fbbf24;
     }
     
-    /* Animação de Loading */
-    @keyframes pulse {
-        0% { opacity: 0.6; }
-        50% { opacity: 1; }
-        100% { opacity: 0.6; }
+    /* Animação Loading Premium */
+    @keyframes aurumPulse {
+        0% { opacity: 0.6; box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+        50% { opacity: 1; box-shadow: 0 0 30px rgba(251, 191, 36, 0.6); }
+        100% { opacity: 0.6; box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
     }
     
     .loading {
-        animation: pulse 1.5s ease-in-out infinite;
+        animation: aurumPulse 2s ease-in-out infinite;
     }
     
-    /* Títulos com Gradiente */
+    /* Títulos Aurum Professional */
     .gradient-text {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
-        font-size: 2.5rem;
-        font-weight: 700;
+        font-size: 2.8rem;
+        font-weight: 800;
         margin-bottom: 2rem;
+        text-shadow: 0 2px 10px rgba(251, 191, 36, 0.3);
+    }
+    
+    /* Títulos das Páginas com Contorno Dourado */
+    .page-title {
+        color: white;
+        font-size: 2.8rem;
+        font-weight: 800;
+        margin-bottom: 2rem;
+        text-shadow: 
+            -1px -1px 0 #fbbf24,
+            1px -1px 0 #fbbf24,
+            -1px 1px 0 #fbbf24,
+            1px 1px 0 #fbbf24,
+            0 0 10px rgba(251, 191, 36, 0.5);
+    }
+    
+    /* Elementos de Input Premium */
+    .stTextInput > div > div > input,
+    .stSelectbox > div > div > select {
+        background: #2a2a2f;
+        border: 2px solid rgba(251, 191, 36, 0.3);
+        border-radius: 10px;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    
+    .stTextInput > div > div > input:focus,
+    .stSelectbox > div > div > select:focus {
+        border-color: #fbbf24;
+        box-shadow: 0 0 15px rgba(251, 191, 36, 0.4);
+    }
+    
+    /* Métricas com Estilo Aurum */
+    .metric-container {
+        background: linear-gradient(135deg, #18181b 0%, #2a2a2f 100%);
+        border: 1px solid #fbbf24;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 10px 0;
+        box-shadow: 0 5px 20px rgba(251, 191, 36, 0.1);
+    }
+    
+    /* Tabs Premium */
+    .stTabs [data-baseweb="tab-list"] {
+        background: linear-gradient(90deg, #18181b 0%, #2a2a2f 100%);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    .stTabs [data-baseweb="tab"] {
+        background: transparent;
+        border: 1px solid transparent;
+        color: white;
+        margin-right: 5px;
+        border-radius: 8px 8px 0 0;
+        text-shadow: 
+            -1px -1px 0 #fbbf24,
+            1px -1px 0 #fbbf24,
+            -1px 1px 0 #fbbf24,
+            1px 1px 0 #fbbf24,
+            0 0 5px rgba(251, 191, 36, 0.3);
+    }
+    
+    .stTabs [aria-selected="true"] {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        color: #18181b;
+        border: 1px solid transparent;
+        text-shadow: none;
+    }
+    
+    /* Efeitos Premium Adicionais */
+    .stMetric {
+        background: linear-gradient(135deg, #18181b 0%, #2a2a2f 100%);
+        border: 1px solid rgba(251, 191, 36, 0.3);
+        border-radius: 15px;
+        padding: 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .stMetric:hover {
+        border-color: #fbbf24;
+        box-shadow: 0 5px 20px rgba(251, 191, 36, 0.2);
+    }
+    
+    /* Scrollbar personalizada */
+    ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+    
+    ::-webkit-scrollbar-track {
+        background: #18181b;
+    }
+    
+    ::-webkit-scrollbar-thumb {
+        background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+        border-radius: 10px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
     }
 </style>
 """, unsafe_allow_html=True)
@@ -340,7 +454,8 @@ def check_hashes(password, hashed_text):
 # Credenciais de demo (em produção, use banco de dados)
 users_db = {
     "admin": make_hashes("olist2024"),
-    "demo": make_hashes("demo123")
+    "demo": make_hashes("demo123"),
+    "aurum": make_hashes("aurum123")
 }
 
 # Gerenciamento de Estado de Sessão
@@ -353,8 +468,8 @@ if 'data_loaded' not in st.session_state:
 
 # Função de Login
 def login():
-    st.markdown('<h1 class="gradient-text" style="text-align: center;">Olist Analytics Platform</h1>', unsafe_allow_html=True)
-    st.markdown('<p style="text-align: center; color: #a0a0a0;">Sistema Avançado de Business Intelligence</p>', unsafe_allow_html=True)
+    st.markdown('<h1 class="gradient-text" style="text-align: center;">⚡ Aurum Professional</h1>', unsafe_allow_html=True)
+    st.markdown('<p style="text-align: center; color: #fbbf24; font-size: 1.2rem; font-weight: 600;">Advanced Business Intelligence Platform</p>', unsafe_allow_html=True)
     
     col1, col2, col3 = st.columns([1, 2, 1])
     
@@ -379,7 +494,7 @@ def login():
             
             with col_btn2:
                 if st.button("📋 Demo", use_container_width=True):
-                    st.info("Usuário: demo | Senha: demo123")
+                    st.info("Usuário: aurum | Senha: aurum123")
             
             st.markdown('</div>', unsafe_allow_html=True)
     
@@ -390,15 +505,15 @@ def login():
     with col1:
         st.markdown("""
         <div style="text-align: center;">
-            <h3 style="color: #667eea;">📊 Análises Avançadas</h3>
-            <p style="color: #a0a0a0;">Machine Learning e IA para insights preditivos</p>
+            <h3 style="color: #fbbf24;">📊 Advanced Analytics</h3>
+            <p style="color: #a0a0a0;">Machine Learning e AI para insights preditivos</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col2:
         st.markdown("""
         <div style="text-align: center;">
-            <h3 style="color: #764ba2;">⚡ Real-time</h3>
+            <h3 style="color: #f59e0b;">⚡ Real-time</h3>
             <p style="color: #a0a0a0;">Dados atualizados em tempo real</p>
         </div>
         """, unsafe_allow_html=True)
@@ -406,8 +521,8 @@ def login():
     with col3:
         st.markdown("""
         <div style="text-align: center;">
-            <h3 style="color: #667eea;">🔐 Segurança</h3>
-            <p style="color: #a0a0a0;">Proteção completa dos dados</p>
+            <h3 style="color: #fbbf24;">🛡️ Enterprise Security</h3>
+            <p style="color: #a0a0a0;">Proteção corporativa de dados</p>
         </div>
         """, unsafe_allow_html=True)
 
@@ -420,10 +535,10 @@ def load_data():
     
     for i in range(100):
         progress_bar.progress(i + 1)
-        status_text.text(f'Carregando dados... {i+1}%')
+        status_text.text(f'Inicializando Aurum Professional... {i+1}%')
         time.sleep(0.01)
     
-    status_text.text('✅ Dados carregados com sucesso!')
+    status_text.text('✅ Aurum Professional - Sistema carregado com sucesso!')
     time.sleep(0.5)
     progress_bar.empty()
     status_text.empty()
@@ -442,7 +557,13 @@ def main_dashboard():
     
     # Sidebar com menu
     with st.sidebar:
-        st.markdown(f'<h3 style="color: #667eea;">👋 Olá, {st.session_state["username"]}!</h3>', unsafe_allow_html=True)
+        st.markdown("""
+        <div style="text-align: center; margin-bottom: 20px;">
+            <h2 style="color: #fbbf24; margin: 0;">⚡ AURUM</h2>
+            <p style="color: #f59e0b; font-size: 14px; margin: 0; font-weight: 600;">PROFESSIONAL</p>
+        </div>
+        """, unsafe_allow_html=True)
+        st.markdown(f'<h3 style="color: #fbbf24;">👋 Olá, {st.session_state["username"]}!</h3>', unsafe_allow_html=True)
         st.markdown("---")
         
         selected = option_menu(
@@ -450,21 +571,24 @@ def main_dashboard():
             options=["🤖 ML & Previsões", "📊 Análise de Vendas", "👥 Customer Analytics", 
                     "📍 Análise Geográfica", "💰 Análise Financeira"],
             icons=["robot", "bar-chart", "people", "geo-alt", "cash-coin"],
-            menu_icon="cast",
+            menu_icon="lightning-charge",
             default_index=0,
             styles={
                 "container": {"padding": "0!important", "background-color": "transparent"},
-                "icon": {"color": "#667eea", "font-size": "20px"},
+                "icon": {"color": "#fbbf24", "font-size": "20px"},
                 "nav-link": {
                     "font-size": "16px",
                     "text-align": "left",
                     "margin": "5px",
                     "border-radius": "10px",
-                    "background-color": "rgba(255, 255, 255, 0.05)"
+                    "background-color": "rgba(251, 191, 36, 0.1)",
+                    "border": "1px solid rgba(251, 191, 36, 0.2)",
+                    "color": "#ffffff"
                 },
                 "nav-link-selected": {
-                    "background": "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-                    "color": "white"
+                    "background": "linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%)",
+                    "color": "#18181b",
+                    "font-weight": "600"
                 }
             }
         )
@@ -477,9 +601,10 @@ def main_dashboard():
     
     # Carregar dados se ainda não foram carregados
     if not st.session_state['data_loaded']:
-        with st.spinner('Preparando ambiente de análise...'):
+        with st.spinner('Preparando Aurum Professional Analytics...'):
             st.session_state['data_loaded'] = load_data()
     
+
     # Renderizar página selecionada
     if selected == "🤖 ML & Previsões":
         # Usar a versão inline em vez da importada do módulo pages.ml_predictions
@@ -551,7 +676,7 @@ def render_ml_kpis(df):
     
     with col1:
         st.markdown(f"""
-        <div class="metric-card loading">
+        <div class="metric-card loading" style="border-color: rgba(255, 255, 255, 0.3);">
             <h4 style="margin: 0; opacity: 0.8;">Previsões Realizadas</h4>
             <h2 style="margin: 10px 0; font-size: 2.5rem;">{total_predictions:,}</h2>
             <p style="margin: 0; opacity: 0.8;">Últimos 30 dias</p>
@@ -560,27 +685,27 @@ def render_ml_kpis(df):
     
     with col2:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+        <div class="metric-card loading" style="border-color: rgba(245, 158, 11, 0.6);">
             <h4 style="margin: 0; opacity: 0.8;">Acurácia Média</h4>
-            <h2 style="margin: 10px 0; font-size: 2.5rem;">{accuracy_avg}%</h2>
+            <h2 style="margin: 10px 0; font-size: 2.5rem; color: #fbbf24;">{accuracy_avg}%</h2>
             <p style="margin: 0; opacity: 0.8;">Todos os modelos</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col3:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card loading" style="border-color: rgba(251, 191, 36, 0.6);">
             <h4 style="margin: 0; opacity: 0.8;">Modelos Ativos</h4>
-            <h2 style="margin: 10px 0; font-size: 2.5rem;">{models_active}</h2>
+            <h2 style="margin: 10px 0; font-size: 2.5rem; color: #f59e0b;">{models_active}</h2>
             <p style="margin: 0; opacity: 0.8;">Em produção</p>
         </div>
         """, unsafe_allow_html=True)
     
     with col4:
         st.markdown(f"""
-        <div class="metric-card loading" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card loading" style="border-color: rgba(217, 119, 6, 0.6);">
             <h4 style="margin: 0; opacity: 0.8;">Taxa de Automação</h4>
-            <h2 style="margin: 10px 0; font-size: 2.5rem;">{automation_rate}%</h2>
+            <h2 style="margin: 10px 0; font-size: 2.5rem; color: #fbbf24;">{automation_rate}%</h2>
             <p style="margin: 0; opacity: 0.8;">Decisões automatizadas</p>
         </div>
         """, unsafe_allow_html=True)
@@ -614,7 +739,7 @@ def render_sales_forecast(df):
     # Criar o gráfico com Plotly
     fig = px.line(forecast_df, x='Data', y='Valor', color='Tipo', 
                  title='Previsão de Vendas Totais',
-                 color_discrete_map={'Histórico': '#4facfe', 'Previsão': '#f093fb'})
+                 color_discrete_map={'Histórico': '#fbbf24', 'Previsão': '#f59e0b'})
     
     # Personalizar layout
     fig.update_layout(
@@ -632,7 +757,7 @@ def render_sales_forecast(df):
     
     fig.add_scatter(x=dates_forecast, y=upper_bound, mode='lines', line=dict(width=0), showlegend=False)
     fig.add_scatter(x=dates_forecast, y=lower_bound, mode='lines', line=dict(width=0), fill='tonexty', 
-                   fillcolor='rgba(240, 147, 251, 0.2)', showlegend=False, name='Intervalo de Confiança')
+                   fillcolor='rgba(251, 191, 36, 0.2)', showlegend=False, name='Intervalo de Confiança')
     
     st.plotly_chart(fig, use_container_width=True)
     
@@ -680,7 +805,7 @@ def render_churn_detection(df):
     })
     
     fig = px.pie(risk_data, values='Quantidade', names='Categoria', hole=0.5,
-                color_discrete_sequence=['#4CAF50', '#FFA500', '#F44336'])
+                color_discrete_sequence=['#10b981', '#fbbf24', '#f59e0b'])
     
     fig.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
@@ -703,7 +828,7 @@ def render_churn_detection(df):
                     labels={'x': 'Importância', 'y': 'Fatores'},
                     title="Importância das Variáveis para Previsão de Churn",
                     color=importance,
-                    color_continuous_scale='Viridis')
+                    color_continuous_scale=[[0, '#18181b'], [0.5, '#fbbf24'], [1, '#f59e0b']])
     
     fig_imp.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
@@ -730,7 +855,7 @@ def render_customer_ltv(df):
     fig_ltv = px.histogram(ltv_values, nbins=40, 
                          title="Distribuição de Customer Lifetime Value",
                          labels={'value': 'LTV (R$)', 'count': 'Número de Clientes'},
-                         color_discrete_sequence=['#4facfe'])
+                         color_discrete_sequence=['#fbbf24'])
     
     fig_ltv.update_layout(
         plot_bgcolor='rgba(0,0,0,0)',
@@ -1227,8 +1352,17 @@ def render_anomaly_detection(df):
 
 # Função principal de ML integrada diretamente no app.py
 def render_ml_page_inline():
-    st.markdown('<h1 class="gradient-text">🤖 Machine Learning & Previsões</h1>', unsafe_allow_html=True)
-    st.write("Página implementada diretamente no app.py para evitar problemas de importação")
+    # Header principal do Aurum Professional apenas para ML
+    st.markdown(f"""
+    <div style="text-align: center; padding: 30px 0; background: linear-gradient(135deg, #18181b 0%, #2a2a2f 100%); border-radius: 20px; border: 2px solid #fbbf24; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(251, 191, 36, 0.2);">
+        <h1 style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 3rem; font-weight: 800; margin: 0;">⚡ AURUM PROFESSIONAL</h1>
+        <p style="color: #fbbf24; font-size: 1.2rem; margin: 10px 0;">Advanced Business Intelligence Platform</p>
+        <p style="color: #a0a0a0; margin: 0;">Bem-vindo, <strong style="color: #f59e0b;">{st.session_state['username']}</strong> | Última sessão: <span style="color: #fbbf24;">ativa</span></p>
+    </div>
+    """, unsafe_allow_html=True)
+    
+    st.markdown('<h1 class="page-title">🤖 Machine Learning & Previsões</h1>', unsafe_allow_html=True)
+    st.markdown('<p style="color: #fbbf24; font-size: 1.1rem; margin-bottom: 2rem;">Powered by Aurum Professional AI Engine</p>', unsafe_allow_html=True)
     
     # Carregando dados
     with st.spinner('Carregando modelos de Machine Learning...'):

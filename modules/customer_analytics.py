@@ -28,7 +28,7 @@ def render_customer_page():
     """
     Renderiza a página de Customer Analytics
     """
-    st.markdown('<h1 class="gradient-text">👥 Customer Analytics</h1>', unsafe_allow_html=True)
+    st.markdown('<h1 class="page-title">👥 Customer Analytics</h1>', unsafe_allow_html=True)
     
     # Carregar dados
     with st.spinner('Carregando dados de clientes...'):
@@ -133,7 +133,7 @@ def render_customer_kpis(metrics):
     
     with col1:
         st.markdown(f"""
-        <div class="metric-card">
+        <div class="metric-card" style="border-color: rgba(255, 255, 255, 0.3);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Total de Clientes</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{metrics['total_customers']:,}</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Base total</p>
@@ -143,7 +143,7 @@ def render_customer_kpis(metrics):
     with col2:
         active_percent = metrics['active_rate'] * 100
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
+        <div class="metric-card" style="border-color: rgba(16, 185, 129, 0.6); background: linear-gradient(135deg, #10b981 0%, #059669 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Taxa de Ativação</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{active_percent:.1f}%</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Últimos 90 dias</p>
@@ -153,7 +153,7 @@ def render_customer_kpis(metrics):
     with col3:
         repurchase_percent = metrics['repurchase_rate'] * 100
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+        <div class="metric-card" style="border-color: rgba(79, 172, 254, 0.6); background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">Taxa de Recompra</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{repurchase_percent:.1f}%</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">Compraram 2+ vezes</p>
@@ -162,7 +162,7 @@ def render_customer_kpis(metrics):
     
     with col4:
         st.markdown(f"""
-        <div class="metric-card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+        <div class="metric-card" style="border-color: rgba(250, 112, 154, 0.6); background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
             <h4 style="margin: 0; opacity: 0.8; font-size: 14px;">NPS Score</h4>
             <h2 style="margin: 10px 0; font-size: 2rem;">{metrics['nps']}</h2>
             <p style="margin: 0; opacity: 0.8; font-size: 14px;">{"Excelente" if metrics['nps'] > 70 else "Bom"}</p>

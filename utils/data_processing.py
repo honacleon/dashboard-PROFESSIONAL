@@ -11,7 +11,7 @@ warnings.filterwarnings('ignore')
 @st.cache_data
 def load_olist_data(data_path='data/'):
     """
-    Carrega todos os datasets do Olist
+    Carrega todos os datasets de business intelligence
     """
     try:
         # Carregar datasets
