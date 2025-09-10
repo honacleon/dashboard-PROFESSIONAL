@@ -21,6 +21,7 @@ from modules.customer_analytics import render_customer_page
 from modules.geo_analysis import render_geo_page
 from modules.ml_predictions import render_ml_page
 from modules.finance_analysis import render_finance_page
+from modules.ai_chatbot import render_ai_chatbot_page
 
 # Importando a função load_olist_data diretamente aqui para evitar problemas de importação
 @st.cache_data
@@ -568,9 +569,9 @@ def main_dashboard():
         
         selected = option_menu(
             menu_title="Menu Principal",
-            options=["🤖 ML & Previsões", "📊 Análise de Vendas", "👥 Customer Analytics", 
+            options=["🤖 IA Chatbot", "🔬 ML & Previsões", "📊 Análise de Vendas", "👥 Customer Analytics", 
                     "📍 Análise Geográfica", "💰 Análise Financeira"],
-            icons=["robot", "bar-chart", "people", "geo-alt", "cash-coin"],
+            icons=["chat-dots", "robot", "bar-chart", "people", "geo-alt", "cash-coin"],
             menu_icon="lightning-charge",
             default_index=0,
             styles={
@@ -606,7 +607,9 @@ def main_dashboard():
     
 
     # Renderizar página selecionada
-    if selected == "🤖 ML & Previsões":
+    if selected == "🤖 IA Chatbot":
+        render_ai_chatbot_page()
+    elif selected == "🔬 ML & Previsões":
         # Usar a versão inline em vez da importada do módulo pages.ml_predictions
         render_ml_page_inline()  # <-- Mudança importante aqui!
     elif selected == "📊 Análise de Vendas":
